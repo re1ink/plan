@@ -3,10 +3,11 @@ package views
 import (
 	"fmt"
 	"plan/dal/sqlite/plan"
-	"strconv"
+	"plan/pkg/utils/convert"
 
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/layout"
 	"fyne.io/fyne/v2/widget"
 )
 
@@ -21,17 +22,26 @@ func (s *AppState) ShowPlanList() fyne.CanvasObject {
 		fmt.Println(err)
 	}
 
-	cards := make([]fyne.CanvasObject, len(plans))
+	cardsWithOp := make([]fyne.CanvasObject, len(plans))
 
 	for idx, item := range plans {
 		card := widget.NewCard(
 			item.Title,
-			strconv.FormatInt(item.EndAt, 10),
+			convert.TimeFormat10(item.StartAt)+"~"+convert.TimeFormat10(item.EndAt),
 			widget.NewLabel(item.Content),
 		)
-		cards[idx] = card
+
+		opMenu := s.GetOpMenu(item)
+
+		cardWithOp := container.New(
+			layout.NewBorderLayout(nil, nil, nil, opMenu),
+			card,
+			opMenu,
+		)
+
+		cardsWithOp[idx] = cardWithOp
 	}
-	vBox := container.NewVBox(cards...)
+	vBox := container.NewVBox(cardsWithOp...)
 	scroll := container.NewVScroll(vBox)
 	return container.NewBorder(
 		topHBox,

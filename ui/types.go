@@ -2,24 +2,17 @@ package ui
 
 // message
 const (
-	AddPlanSuccess = "add plan success"
-	AddPlanFail    = "add plan fail"
-	AddPlan        = "add plan"
-	Create         = "create"
-	Cancel         = "cancel"
+	SavePlanSuccess = "save plan success"
+	SavePlanFail    = "save plan fail"
+	SavePlan        = "save plan"
+	Save            = "save"
+	Cancel          = "cancel"
+
+	DeletePlanSuccess = "delete plan success"
+	DeletePlanFail    = "delete plan fail"
 )
 
-// enum
+// format
 const (
-	PriorityHigh   = "High"
-	PriorityNormal = "Normal"
-	PriorityLow    = "Low"
-
-	StatusRunning  = 0
-	StatusPending  = 1
-	StatusFinished = 2
-)
-
-var (
-	PriorityOptions = []string{PriorityHigh, PriorityNormal, PriorityLow}
+	DateFormtF10 = "02/01/2006"
 )

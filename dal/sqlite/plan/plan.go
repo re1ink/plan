@@ -16,3 +16,11 @@ func GetAll() (plans []model.Plan, err error) {
 	}
 	return plans, nil
 }
+
+func Update(plan model.Plan) {
+	svc.GetDB().Updates(&plan)
+}
+
+func Delete(id int64) {
+	svc.GetDB().Where("id=?", id).Delete(&model.Plan{})
+}
