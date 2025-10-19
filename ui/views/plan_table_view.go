@@ -51,7 +51,9 @@ func (s *AppState) ShowPlanTable() fyne.CanvasObject {
 			case 1:
 				text.Text = utils.GetOmittedText(item.Content)
 			case 2:
-				text.Text = enums.Priority(item.Priority).String()
+				priority := enums.Priority(item.Priority)
+				text.Text = priority.String()
+				text.Color = priority.Color()
 			case 3:
 				text.Text = strconv.Itoa(int(item.Status))
 			case 4:
