@@ -16,13 +16,15 @@ func main() {
 	a.SetIcon(fyne.NewStaticResource("AppIcon", assets.AppIcon))
 
 	w := a.NewWindow("plan")
-	w.Resize(fyne.NewSize(1500, 1000))
+	w.Resize(fyne.NewSize(750, 500))
+	w.SetFixedSize(true)
 
 	c := container.NewStack()
 
 	appState := views.NewAppState(&w, c)
-	appState.SwitchPage(appState.ShowPlanList())
+	appState.SwitchPage(appState.ShowPlanTable())
 
 	w.SetContent(c)
+	w.CenterOnScreen()
 	w.ShowAndRun()
 }

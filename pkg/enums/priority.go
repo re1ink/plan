@@ -1,5 +1,7 @@
 package enums
 
+import "image/color"
+
 // Priority 表示优先级枚举
 type Priority uint8
 
@@ -27,6 +29,19 @@ func (p Priority) String() string {
 		return PriorityLowStr
 	default:
 		return PriorityLowStr
+	}
+}
+
+func (p Priority) Color() color.Color {
+	switch p {
+	case PriorityHigh:
+		return color.RGBA{R: 0xFF, G: 0x00, B: 0x00, A: 0xFF}
+	case PriorityNormal:
+		return color.RGBA{R: 0x00, G: 0x00, B: 0xFF, A: 0xFF}
+	case PriorityLow:
+		return color.RGBA{R: 0x00, G: 0x80, B: 0x00, A: 0xFF}
+	default:
+		return color.RGBA{R: 0x00, G: 0x80, B: 0x00, A: 0xFF}
 	}
 }
 

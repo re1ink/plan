@@ -9,7 +9,6 @@ const (
 	Cancel          = "cancel"
 
 	DeletePlanSuccess = "delete plan success"
-	DeletePlanFail    = "delete plan fail"
 )
 
 // format

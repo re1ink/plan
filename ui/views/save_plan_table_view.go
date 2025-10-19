@@ -38,7 +38,7 @@ func (s *AppState) ShowSavePlanTable(item *model.Plan, updated bool) {
 	contentEntry := widget.NewEntryWithData(contentData)
 	contentEntry.MultiLine = true
 	contentEntry.PlaceHolder = "please enter plan content..."
-	contentEntry.SetMinRowsVisible(5)
+	contentEntry.SetMinRowsVisible(13)
 
 	prioritySelect := widget.NewSelectWithData(enums.PriorityStrOptions, priorityData)
 	prioritySelect.SetSelected(enums.PriorityNormalStr)
@@ -113,12 +113,12 @@ func (s *AppState) ShowSavePlanTable(item *model.Plan, updated bool) {
 					handler.EditPlan(*item)
 				}
 				s.ShowSuccessTopNotification(types.SavePlanSuccess, 1*time.Second)
-				s.SwitchPage(s.ShowPlanList())
+				s.SwitchPage(s.ShowPlanTable())
 			}
 		},
 		*s.window,
 	)
 
-	d.Resize(fyne.NewSize(500, 300))
+	d.Resize(fyne.NewSize(1400, 900))
 	d.Show()
 }
